@@ -12,19 +12,23 @@ Bu dosya her gün çalışan zamanlanmış görevin talimatıdır. Davut (sahibi
 7. `ig/gecmis.md`'ye satır ekle (media id ile), commit + push.
 8. Davut'a Türkçe kısa mesaj: ne paylaşıldı, konu, link/ID. Sorun çıktıysa ne olduğunu ve yayınlanmadığını açıkça yaz.
 
-## Konu dönüşümü (haftanın gününe göre)
-- Pazartesi: Türkçe yazım / noktalama (bitişik-ayrı yazım, sık yapılan hatalar)
-- Salı: Kafadan matematik (temiz sayılar, ≤2 adım)
-- Çarşamba: Tarih (Kurtuluş Savaşı, Cumhuriyet, Osmanlı - kesin tarih/olgu)
-- Perşembe: Coğrafya (Türkiye'nin illeri, dağları, gölleri, iklim)
-- Cuma: Fen (fizik/kimya/biyoloji temel kavram, formül değil fikir)
-- Cumartesi: Genel kültür / "Bunu biliyor muydun?" karışık
-- Pazar: Karışık mini deneme (her dersten 1 soru)
+## Haftalık plan (ders + post türü)
+Davut sürekli test paylaşılmasını istemedi; haftada yalnızca 2 gün test, diğer günler farklı türler.
+- Pazartesi: Türkçe yazım / noktalama → **Sık yapılan hata** (yanlış/doğru kartları)
+- Salı: Matematik → **Ezber kodu / ipucu** (kafadan işlem kısayolları, pratik yollar; her kartta bir örnek)
+- Çarşamba: Tarih → **Mini konu özeti** (tek konu, 5-6 kartta sırayla: Kurtuluş Savaşı, Cumhuriyet, Osmanlı)
+- Perşembe: Coğrafya → **Test** (5-7 soru, 2 şık)
+- Cuma: Fen → **Bunu biliyor muydun?** (temel kavram, formül değil fikir)
+- Cumartesi: Genel kültür → **Bunu biliyor muydun?** (karışık)
+- Pazar: Karışık mini deneme → **Test** (her dersten 1 soru)
+
+Test günleri `questions` spec'i, diğer günler `"type": "cards"` spec'i kullanılır (biçim `ig/tools/carousel.py` başında). `gecmis.md`'deki "Tür" sütununa post türünü yaz (Test / Sık yapılan hata / İpucu / Konu özeti / Bunu biliyor muydun?).
 
 ## İçerik kuralları
 - Hepsi Türkçe, sade ve günlük dil; ders anlatır gibi değil, yarışma havasında.
-- 5-7 soru, her soru 2 şıklı (A/B), tek ve tartışmasız doğru cevap; soru+şıklar kısa.
+- Test: 5-7 soru, her soru 2 şıklı (A/B), tek ve tartışmasız doğru cevap; soru+şıklar kısa.
+- Kart türleri: 5-7 kart; başlık kısa, açıklama 1-3 cümle. Her bilgi/kural tek tek doğrulanır (test cevapları gibi).
 - Kaynak gösterme yok; ama kaynaksız sayı/iddia da yok — emin olunmayan bilgi kullanılmaz.
-- Kapak başlığı güçlü bir kanca olsun (soru sayısı + meydan okuma), uydurma yüzde/istatistik yok.
-- Kapanış her zaman yorum çağrısı (puan / süre).
+- Kapak başlığı güçlü bir kanca olsun (soru/kart sayısı + merak), uydurma yüzde/istatistik yok.
+- Kapanış: testte yorum çağrısı (puan / süre); kart türlerinde kaydet / arkadaşına gönder çağrısı.
 - Açıklama: 2-3 kısa satır + "Bilgilen yakında App Store ve Google Play'de." + 4-5 etiket (#yks #tyt ...).

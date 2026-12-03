@@ -13,6 +13,20 @@ spec.json örneği:
   "outro_sub": "Puanını yorumlara yaz."
 }
 En fazla 7 soru (kapak + sorular + cevaplar + kapanış <= 10 sayfa).
+
+Test dışı türler için "type": "cards" (kapak + 3-8 kart + kapanış <= 10 sayfa):
+{
+  "type": "cards",
+  "badge": "BUNU BİLİYOR MUYDUN?",
+  "cover_title": "...", "cover_sub": "...",
+  "cards": [
+    {"kicker": "BİLGİ 1", "title": "Kısa başlık", "body": "2-4 cümlelik açıklama"},
+    {"kicker": "HATA 2", "wrong": "herkez", "right": "herkes", "body": "Neden?"}
+  ],
+  "outro_title": "Kaydet,\nsınavdan önce bak.",
+  "outro_sub": "Bir arkadaşına gönder."
+}
+"wrong"/"right" alanları olan kart yanlış-doğru karşılaştırması olarak çizilir.
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -125,6 +139,41 @@ def answers(qs, i, n):
             y += 105
     footer(d, i, n); return im
 
+def card(item, i, n):
+    im = Image.new("RGB", (W, H), CREAM); d = ImageDraw.Draw(im)
+    logo(d, dark=False)
+    d.text((90, 250), item.get("kicker", ""), font=font(44), fill=GREY)
+    y = 340
+    if "wrong" in item:
+        for label, text, bg, fg in (("YANLIŞ", item["wrong"], (225, 221, 211), GREY),
+                                     ("DOĞRU", item["right"], GRAPHITE, CREAM)):
+            d.rounded_rectangle((90, y, W - 90, y + 190), 30, fill=bg)
+            d.text((130, y + 22), label, font=font(34), fill=YELLOW if label == "DOĞRU" else GREY)
+            of = fit(d, text, 820, 64, 36, lines=1)
+            ty = y + 120 - of.size * 0.62
+            d.text((130, ty), text, font=of, fill=fg)
+            if label == "YANLIŞ":
+                tw = d.textlength(text, font=of)
+                my = int(ty + of.size * 0.62)
+                d.line((125, my, 135 + tw, my), fill=GREY, width=6)
+            y += 220
+        y += 30
+    else:
+        f = fit(d, item["title"], 900, 76, 48, lines=3)
+        y = block(d, item["title"], f, y, GRAPHITE, center=False, gap=1.15) + 40
+        d.rectangle((90, y, 190, y + 10), fill=YELLOW); y += 60
+    body = item.get("body", "")
+    if body:
+        room = H - 160 - y
+        size = 48
+        while size > 32:
+            bf = font(size, False)
+            if len(wrap(d, body, bf, 900)) * int(size * 1.35) <= room:
+                break
+            size -= 2
+        block(d, body, font(size, False), y, GRAPHITE, center=False, gap=1.35)
+    footer(d, i, n); return im
+
 def outro(spec):
     im = Image.new("RGB", (W, H), YELLOW); d = ImageDraw.Draw(im)
     y = block(d, spec["outro_title"], font(84), 380, GRAPHITE, gap=1.15)
@@ -137,6 +186,16 @@ def outro(spec):
     return im
 
 def build(spec, out):
+    if spec.get("type") == "cards":
+        cs = spec["cards"]
+        if not 3 <= len(cs) <= 8:
+            raise SystemExit("3-8 kart olmalı")
+        n = len(cs) + 2
+        slides = [cover(spec, 1, n)] + [card(c, k + 2, n) for k, c in enumerate(cs)] + [outro(spec)]
+        os.makedirs(out, exist_ok=True)
+        for k, im in enumerate(slides, 1):
+            im.save(os.path.join(out, f"{k:02d}.jpg"), "JPEG", quality=90)
+        print(f"{len(slides)} sayfa -> {out}"); return
     qs = spec["questions"]
     if not 2 <= len(qs) <= 7:
         raise SystemExit("2-7 soru olmalı")
