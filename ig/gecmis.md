@@ -10,3 +10,4 @@ Her paylaşımdan sonra bir satır eklenir. Konu tekrarını önlemek için yeni
 | 2026-12-01 | Kaydırmalı | Kafadan matematik | 48÷4+8, 99×5, 60'ın 3/4'ü, 13×11, 1 sa 15 dk = 75 dk, 3+3×3 | 18089121758708989 |
 | 2026-12-02 | Kaydırmalı | Tarih testi | Samsun 1919, Gazi unvanı (Sakarya), Cumhuriyet 1923, ilk başbakan İnönü, Lozan 1923, harf devrimi 1928, İstanbul'un fethi (Fatih) | 18134977012830249 |
 | 2026-12-03 | Kaydırmalı | Coğrafya testi | Van Gölü (en büyük göl), Konya (en büyük il), Kızılırmak→Karadeniz, Pamukkale/Denizli, Göreme/Nevşehir, en kalabalık il İstanbul | 18361243501170581 |
+| 2026-12-04 | Bunu biliyor muydun? | Fen | uzayda ses yok, Güneş ışığı ~8 dk, su 4 °C'de en yoğun / göller yüzeyden donar, gökyüzü mavi (saçılma), mevsimler eksen eğikliği, Ay'da ağırlık ~1/6 (kütle aynı) | 17891773263485761 |
