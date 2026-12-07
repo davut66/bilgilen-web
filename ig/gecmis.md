@@ -12,3 +12,4 @@ Her paylaşımdan sonra bir satır eklenir. Konu tekrarını önlemek için yeni
 | 2026-12-03 | Kaydırmalı | Coğrafya testi | Van Gölü (en büyük göl), Konya (en büyük il), Kızılırmak→Karadeniz, Pamukkale/Denizli, Göreme/Nevşehir, en kalabalık il İstanbul | 18361243501170581 |
 | 2026-12-04 | Bunu biliyor muydun? | Fen | uzayda ses yok, Güneş ışığı ~8 dk, su 4 °C'de en yoğun / göller yüzeyden donar, gökyüzü mavi (saçılma), mevsimler eksen eğikliği, Ay'da ağırlık ~1/6 (kütle aynı) | 17891773263485761 |
 | 2026-12-05 | Bunu biliyor muydun? | Genel kültür | ahtapotun 3 kalbi / mavi kan, kutup ayısı derisi siyah / tüy şeffaf, kelebek ayağıyla tat alır, muz üzümsü meyve çilek değil, Eyfel Kulesi yazın uzar (genleşme), Olimpiyat halkaları 5 bölge / bayrak renkleri | 18124016428978818 |
+| 2026-12-07 | Sık yapılan hata | Türkçe yazım | geliyor musun (soru eki), tabii ki, Ankaralı (yapım eki kesmesiz), saat 10.30, 5'inci (nokta+ek olmaz), ya da | 18033612782882892 |
